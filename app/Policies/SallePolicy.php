@@ -8,6 +8,11 @@ use App\Role;
 
 class SallePolicy
 {
+
+    public function create(User $user): bool
+    {
+        return in_array($user->role, [Role::ADMIN, Role::COMMISSAIRE], true);
+    }
     public function update(User $user, Salle $salle): bool
     {
         if ($user->role === Role::ADMIN) {
